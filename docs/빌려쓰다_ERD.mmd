@@ -1,0 +1,71 @@
+erDiagram
+    members ||--o{ rentals : borrows
+    categories ||--o{ equipment : groups
+    equipment ||--o{ equipment_units : owns
+    rentals ||--|{ rental_items : contains
+    equipment_units ||--o{ rental_items : rented_as
+    rental_items ||--o| return_records : returned_as
+    members ||--o{ favorites : saves
+    equipment ||--o{ favorites : saved_as
+    rental_items ||--o| reviews : reviewed_as
+
+    members {
+        bigint member_id PK
+        varchar login_id UK
+        varchar password_hash
+        varchar member_name
+        varchar role
+        varchar account_status
+        datetime created_at
+    }
+    categories {
+        bigint category_id PK
+        varchar category_name UK
+    }
+    equipment {
+        bigint equipment_id PK
+        bigint category_id FK
+        varchar equipment_name
+        text description
+        boolean is_active
+        datetime created_at
+    }
+    equipment_units {
+        bigint unit_id PK
+        bigint equipment_id FK
+        varchar asset_code UK
+        varchar lifecycle_status
+        datetime created_at
+    }
+    rentals {
+        bigint rental_id PK
+        bigint member_id FK
+        datetime rented_at
+        datetime due_at
+        varchar memo
+    }
+    rental_items {
+        bigint rental_item_id PK
+        bigint rental_id FK "UQ pair: rental_id, unit_id"
+        bigint unit_id FK
+    }
+    return_records {
+        bigint return_id PK
+        bigint rental_item_id FK,UK
+        datetime returned_at
+        varchar condition_code
+        varchar memo
+    }
+    favorites {
+        bigint member_id PK,FK
+        bigint equipment_id PK,FK
+        datetime created_at
+    }
+    reviews {
+        bigint review_id PK
+        bigint rental_item_id FK,UK
+        tinyint rating
+        varchar content
+        datetime created_at
+        datetime updated_at
+    }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+ <servlet><servlet-name>app</servlet-name><servlet-class>kr.campus.controller.AppServlet</servlet-class><load-on-startup>1</load-on-startup></servlet>
+ <servlet-mapping><servlet-name>app</servlet-name><url-pattern>/app/*</url-pattern></servlet-mapping>
+ <session-config><session-timeout>30</session-timeout><cookie-config><http-only>true</http-only></cookie-config><tracking-mode>COOKIE</tracking-mode></session-config>
+ <welcome-file-list><welcome-file>app/catalog</welcome-file></welcome-file-list>
+</web-app>

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: kr.campus.service.CampusServiceTest
+-------------------------------------------------------------------------------
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.49 s -- in kr.campus.service.CampusServiceTest

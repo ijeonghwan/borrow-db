@@ -1,0 +1,7 @@
+target/
+.tools/
+.tomcat/
+data/
+logs/
+.env.ps1
+*.log
